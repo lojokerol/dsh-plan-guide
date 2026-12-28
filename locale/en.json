@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Plan Guide",
-    "description": "Makes Plan mode ask first, then write a clear plan shaped to the task — no fixed template — preview steps in Timeline, and track work with a Goal after approval. Rules and notices are adjustable in plugin settings.",
+    "description": "Makes Plan mode ask first, then open each plan with a one-line summary and a short todo checklist, followed by a task-shaped body — preview steps in Timeline and track work with a Goal after approval. Rules and notices are adjustable in plugin settings.",
     "detail": "docs/DETAIL.en.md"
   }
 }

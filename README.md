@@ -7,7 +7,8 @@
 ## 功能
 
 - **计划模式多提问**：对需求、范围、优先级、验收标准、技术取舍等存在多种合理解释时，先用 `ask_user_question` 问用户，不编造假设；提交前做未决问题自检。
-- **不套模板、按任务动态写清晰计划**：不设固定模板、固定章节数量或固定顺序，每次根据任务性质、复杂度和读者自行组织。用简体中文、说人话，让读者一眼看懂要做什么、怎么做、如何判断做完，以及还有哪些不确定或风险；需要展开时再展开，不硬凑空章节。
+- **计划开头固定「一句话 + 待办清单」**：每份计划最前面先写标题，再用一句话说明「这个计划要做什么」，紧跟一个 `- [ ]` 勾选框待办清单；每项一行、动词开头、约 20 字以内，按需 3–7 条，清晰简短直观。清单条目就是获批后 Timeline 树里的子任务，一一对应。
+- **正文仍按任务动态展开**：待办清单之后的正文不套固定模板、不设固定章节数量或固定顺序，根据任务性质、复杂度和读者自行组织。用简体中文、说人话，让读者一眼看懂要做什么、怎么做、如何判断做完，以及还有哪些不确定或风险；不硬凑空章节。
 - **规划期间用 Timeline 预览步骤**：每轮规划或修订新建一棵树，任务保持 `pending`；旧树未完成项标为 `retired`；不执行任务、不创建 goal。
 - **获批后执行**：先 `get_goal()`，没有目标再 `create_goal`，已有则沿用；`create_goal` 失败时说明原因并继续执行，提示用户可发消息后补登记；沿用最新规划树推进任务；全部验收后 `update_goal` 标记完成。
 - **全预设生效**：常驻规则不依赖预设配置，对当前及以后新增的预设都生效；但只在计划模式及其获批后的执行阶段触发。
@@ -25,7 +26,7 @@
 计划引导让 DSH 的计划模式更“会问、会写、会跟踪”：
 
 1. **多提问**：遇到需求、范围、优先级、验收标准、交互方式或技术取舍上的不确定点，先用 `ask_user_question` 向用户提具体问题；能只读查清的先查清，带着选项和取舍来问，不编造假设。提交计划前再做一次未决问题自检。
-2. **不套模板、按任务动态写出清晰计划**：不设固定模板、固定章节数量或固定顺序。每次根据任务性质、复杂度和读者自行决定怎么组织：简单的任务可以很短，复杂的任务再把关键细节展开。用简体中文、说人话，让读者一眼看懂要做什么、怎么做、如何判断做完或做好，以及还有哪些不确定或风险；可自由使用标题、分段、列表、表格或图示帮助理解，不硬凑空章节，也不堆术语和套话。
+2. **开头先给一句话说明与待办清单，正文再按任务展开**：每份计划最前面固定三样、顺序不变——一级标题、以「这个计划要做什么：」开头的一句话说明、以及「待办项」勾选框清单（`- [ ] 动词开头的短句`，每项一行、约 20 字以内，按需 3–7 条）。清单条目与 Timeline 树里的子任务一一对应，措辞尽量一致、顺序相同。清单之后的正文不套固定模板、不设固定章节数量或顺序，根据任务性质、复杂度和读者自行决定怎么组织：简单的任务可以很短，复杂的任务再把关键细节展开。用简体中文、说人话，让读者一眼看懂要做什么、怎么做、如何判断做完或做好，以及还有哪些不确定或风险；可自由使用标题、分段、列表、表格或图示帮助理解，不硬凑空章节，也不堆术语和套话。
 3. **规划期间用 Timeline 预览步骤**：每轮规划或每次修订新建一棵 Timeline 树，任务都保持 `pending`，只用来预览建议步骤，不执行；旧树未完成的任务标为 `retired`。
 4. **只用 `exit_plan_mode` 提交审批**：计划必须通过审批工具提交；用户口头同意或说“开始执行”不算批准。被退回则继续提问、修订并重新提交。
 5. **获批后登记 Goal 并推进任务**：批准后先 `get_goal()`，没有目标再 `create_goal`，已有同一目标则沿用；`create_goal` 失败时说明原因、继续按计划执行并提示用户可发消息后补登记；沿用最新规划树，用 `timeline_pull` 推进任务，全部验收后再用 `update_goal` 标记完成。
@@ -60,7 +61,7 @@
 Plan Guide makes DSH Plan mode ask better, write consistently, and track the work:
 
 1. **Ask first**: when requirements, scope, priorities, acceptance criteria, interactions, or technical trade-offs have more than one reasonable reading, ask the user specific questions with `ask_user_question`; investigate read-only first and bring options and trade-offs instead of inventing assumptions. Do a final open-questions check before submitting.
-2. **No template, a clear plan shaped to each task**: no fixed template, chapter count, or chapter order. For each task, decide the structure from its nature, complexity, and reader: a simple task can be short, while a complex one expands the key details. Written in Simplified Chinese and in plain language so readers can quickly see what will be done, how, how completion or success is judged, and what remains uncertain or risky. Headings, paragraphs, lists, tables, or diagrams are all fine; do not pad empty sections or pile on jargon and boilerplate.
+2. **A fixed opening (one-line summary + todo checklist), then a task-shaped body**: every plan opens with the same three things in order — an H1 title, a one-sentence summary beginning with "这个计划要做什么：", and a "待办项" checkbox checklist (`- [ ]` + a verb-first phrase, one per line, about 20 characters or fewer, 3–7 items as needed). Checklist items map one-to-one to the subtasks of the Timeline tree, with matching wording and order. After the checklist, the body has no fixed template, chapter count, or chapter order: decide the structure from the task's nature, complexity, and reader — a simple task can be short, while a complex one expands the key details. Written in Simplified Chinese and in plain language so readers can quickly see what will be done, how, how completion or success is judged, and what remains uncertain or risky. Headings, paragraphs, lists, tables, or diagrams are all fine; do not pad empty sections or pile on jargon and boilerplate.
 3. **Timeline preview while planning**: every planning round or revision starts a new Timeline tree whose tasks stay `pending` as a preview of suggested steps; unfinished tasks of older trees are retired.
 4. **Submit only via `exit_plan_mode`**: verbal agreement or "start" is not approval. If the plan is sent back, keep asking, revise, and resubmit.
 5. **After approval**: call `get_goal()` first, then `create_goal` when no goal exists (otherwise reuse it); if `create_goal` is rejected, explain the concrete reason, continue with the approved plan, and tell the user they can send a message to register the goal later. Continue the latest Timeline tree, advance with `timeline_pull`, and mark the goal complete after verification.

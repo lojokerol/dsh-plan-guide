@@ -108,7 +108,7 @@ test('详情文档各自只有一行图片引用，中英文指向同一张功�
 })
 
 test('版本、清单与简介文案保持一致', () => {
-  assert.equal(pkg.version, '0.6.0')
+  assert.equal(pkg.version, '0.7.0')
   assert.ok(pkg.files.includes('icon.svg'))
   assert.ok(pkg.files.includes('docs'))
   assert.equal(pkg.exports['./icon'], './icon.svg')
@@ -120,5 +120,6 @@ test('版本、清单与简介文案保持一致', () => {
   assert.equal(pkg.description, zh.meta.description, '包描述应与中文简介保持一致')
   assert.match(zh.meta.description, /插件设置页/)
   assert.match(en.meta.description, /plugin settings/)
+  assert.match(read('CHANGELOG.md'), /## 0\.7\.0/)
   assert.match(read('CHANGELOG.md'), /## 0\.6\.0/)
 })

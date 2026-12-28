@@ -143,7 +143,7 @@ test('计划模式激活时替换为完整中文规则和状态', async () => {
   }
   assert.match(ACTIVE_POLICY, /不套固定模板/)
   assert.match(ACTIVE_POLICY, /不设固定章节、固定数量或固定顺序/)
-  assert.match(ACTIVE_POLICY, /每次根据任务性质、复杂度和读者自行决定怎么组织/)
+  assert.match(ACTIVE_POLICY, /正文根据任务性质、复杂度和读者自行决定怎么组织/)
   assert.match(ACTIVE_POLICY, /清晰、直观、好理解/)
   assert.match(ACTIVE_POLICY, /能让人一眼明白这一节讲什么/)
   assert.match(ACTIVE_POLICY, /快速看懂并作出判断/)
@@ -152,6 +152,33 @@ test('计划模式激活时替换为完整中文规则和状态', async () => {
   assert.match(ACTIVE_POLICY, /新建一棵/)
   assert.match(ACTIVE_POLICY, /pending/)
   assert.match(ACTIVE_POLICY, /retired/)
+  // 0.7.0：计划开头固定为「标题 → 一句话说明 → 待办清单」，正文仍自由组织。
+  const openingAt = ACTIVE_POLICY.indexOf('二、计划开头：一句话 + 待办清单')
+  const bodyAt = ACTIVE_POLICY.indexOf('三、正文：说清楚、说人话、按任务灵活组织')
+  assert.ok(openingAt > -1, '应有「计划开头」一节')
+  assert.ok(bodyAt > openingAt, '「计划开头」应排在「正文」之前')
+  for (const required of [
+    '顺序不变：标题 → 一句话说明 → 「待办项」清单',
+    '正文任何章节之前',
+    '这个计划要做什么：',
+    '待办项',
+    '- [ ] 动词开头的短句',
+    '约 20 字以内',
+    '按需 3–7 条',
+    '清晰、简短、直观',
+    '与 Timeline 一一对应',
+    '措辞尽量一致、顺序相同',
+  ]) {
+    assert.ok(ACTIVE_POLICY.includes(required), `计划开头规则缺少：${required}`)
+  }
+  // 示例中的清单必须出现在说明句之后。
+  const summaryAt = ACTIVE_POLICY.indexOf('这个计划要做什么：把登录接口的超时改为可配置')
+  const firstBoxAt = ACTIVE_POLICY.indexOf('- [ ] 定位登录超时原因')
+  assert.ok(summaryAt > -1 && firstBoxAt > summaryAt, '示例应为一句话说明在前、待办清单在后')
+  assert.match(ALWAYS_RULES, /待办清单/)
+  assert.match(ALWAYS_RULES, /逐项推进/)
+  assert.match(ACTIVE_STATUS, /待办清单/)
+  assert.match(ACTIVE_STATUS, /一句话说明/)
   assert.match(ALWAYS_RULES, /不套固定模板、不硬凑章节/)
   assert.match(ALWAYS_RULES, /根据这次任务本身灵活组织内容与结构/)
   assert.match(ALWAYS_RULES, /让读者一眼看懂要做什么/)
