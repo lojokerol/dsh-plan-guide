@@ -1,0 +1,3 @@
+- insert:
+    - id: plan-guide
+      name: '@local/dsh-plan-guide'
